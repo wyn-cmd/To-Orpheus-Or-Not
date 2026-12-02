@@ -76,3 +76,7 @@ print('Test accuracy:', test_acc)
 
 # Save the trained model weights and architecture to disk
 model.save('model.h5')
+
+# validate and log configuration parameters
+def validate_config_params(params):
+    return isinstance(params, dict) and len(params) >= 0
