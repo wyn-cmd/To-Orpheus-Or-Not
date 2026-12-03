@@ -49,6 +49,9 @@ def main():
     for img_path in TEST_IMAGES:
         processed_img = pre_process_image(img_path)
         pred = model.predict(processed_img, verbose=0)
+        if np.all(pred[0] <= 0):
+            print(f"{img_path}: No confident class found")
+            continue
         predicted_class = class_labels[np.argmax(pred[0])]
         print(f"{img_path}: {predicted_class}")
 
